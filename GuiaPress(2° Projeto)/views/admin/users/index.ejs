@@ -1,0 +1,52 @@
+<%- include ('../../partials/header.ejs') %>
+<%- include ('../../partials/navbar.ejs') %>
+
+<div class="container">      
+        <hr>
+        <h2>Usuários</h2>
+        <a class="btn btn-dark" href="/admin/users/create">Criar Novo Usuário</a>
+        <hr>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <%users.forEach(user => {  %>
+                    <tr>
+                        <th><%= user.id %></th>
+                        <th><%= user.name %></th>
+                        <th><%= user.email %></th>
+                        <th>
+                            <a class="btn btn-warning" href="/admin/users/edit/<%= user.id %>">Editar</a>
+
+                            <form method="post" action="/admin/users/delete" style="display: inline;" onsubmit="confirmDelete(event, this)">
+                                <input type="hidden" name="id" value="<%= user.id %>">
+                                <button class="btn btn-danger">Excluir</button>
+                            </form>
+                        </th>
+                    </tr>
+                <% }) %>
+            </tbody>
+    </table>
+
+</div>
+
+<%- include ('../../partials/footer.ejs') %>
+
+
+<script>
+    function confirmDelete(event, form){
+        event.preventDefault();
+        
+        decision = confirm("Tem certeza que deseja excluir este usuário?")
+        if(decision){
+            form.submit();
+        }
+        
+    }
+</script>

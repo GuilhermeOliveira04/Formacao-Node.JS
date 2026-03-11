@@ -1,0 +1,43 @@
+<%- include ('partials/header.ejs') %>
+<%- include ('partials/homenavbar.ejs') %>
+
+    <div class="container">      
+       <div class="jumbotron">
+            <h1 class="display-4">Bem Vindo ao GuiaPress</h1>
+            <p class="lead">O GuiaPress é um blog de notícias sobre tecnologia, programação e desenvolvimento web.</p>
+            <hr class="my-4">
+            <p>Descrição detalhada aqui</p>
+            <a class="btn btn-dark btn-lg" href="/admin/articles" role="button">Leia Mais</a>
+        </div>
+               
+        <br>
+        <%articles.forEach(article => { %>
+            <div class="card">
+                <div class="card-header">
+                    <h2><%= article.title %></h2>
+                </div>
+
+                <div class="card-body">
+                    <a href="/<%= article.slug %>" class="btn btn-dark">Ler artigos</a>
+                </div>
+            </div>
+            <br>
+        <% }) %>
+
+
+
+        <div class="row">
+            <div class="col col-12">
+                <a style="float: inline-end;" href="articles/page/2">Next>>></a>
+            </div>
+
+        </div>
+        <hr>
+
+
+    </div>
+
+
+
+
+<%- include ('partials/footer.ejs') %>

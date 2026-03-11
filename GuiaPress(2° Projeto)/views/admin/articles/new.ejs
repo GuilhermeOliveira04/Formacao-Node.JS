@@ -1,0 +1,48 @@
+<%- include ('../../partials/header.ejs') %>
+<%- include ('../../partials/navbar.ejs') %>
+
+ 
+
+   <div class="container">
+        <hr>
+        <div class="card">
+            <div class="card-header">
+                <h2>Escreva um novo artigo</h2>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/admin/articles/save">
+                    <input class="form-control" type="text" name="title" placeholder="Defina o titulo do artigo">
+                    <br>
+                    <textarea class="form-control "id="Article" name="body"  placeholder="Escreva o conteúdo do artigo"></textarea>
+                    <label >Categoria</label>
+                    <br>
+                    <select name="category" class="form-control">
+                        <% categories.forEach(category => { %>
+                        <option value="<%= category.id %>"><%= category.title %></option>                   
+                        <% }) %>
+                    </select>
+                    <br>
+                    <button class="btn btn-dark">Cadastrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<%- include ('../../partials/footer.ejs') %>
+
+    <script>
+        tinymce.init({
+            language: 'pt_BR',
+            language_url: '/tinymce-i18n/langs6/pt_BR.js',
+            selector: 'textarea#Article',
+            license_key: 'gpl',
+            height: 500,
+            menubar: true,
+            plugins: [
+                'advlist', 'autolink', 'link', 'image', 'lists', 'preview', 
+                'searchreplace', 'wordcount', 'fullscreen', 'insertdatetime', 
+                'media', 'table', 'paste', 'emoticons', 'code', 'help'
+            ],
+
+        });
+    </script>
